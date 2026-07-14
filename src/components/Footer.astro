@@ -1,0 +1,25 @@
+---
+import { BOOKS } from '../data/books';
+import { APEXTRAILERS_URL } from '../data/config';
+---
+<footer class="border-t border-border py-12 px-6 md:px-12 mt-20">
+  <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="flex items-baseline gap-2">
+      <span class="font-display text-xl tracking-widest text-accent">E-BOOKIES</span>
+      <span class="font-mono text-[10px] text-text-3 tracking-widest">/READ</span>
+    </div>
+
+    <div class="flex flex-wrap gap-6 font-mono text-xs text-text-3">
+      <span>{BOOKS.length} titles available</span>
+      <span>&middot;</span>
+      <span>Instant digital delivery</span>
+      <span>&middot;</span>
+      <a href={APEXTRAILERS_URL} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">
+        See the trailers on Apex Trailers
+      </a>
+    </div>
+  </div>
+  <p class="max-w-5xl mx-auto mt-8 pt-6 border-t border-border font-mono text-xs text-text-3">
+    &copy; {new Date().getFullYear()} e-bookies. All rights reserved.
+  </p>
+</footer>

@@ -1,0 +1,35 @@
+---
+import { BOOKS } from '../data/books';
+
+const genres = ['All', ...new Set(BOOKS.map((b) => b.genre))];
+---
+<div class="filter-bar flex flex-wrap gap-2 mb-8">
+  {genres.map((genre) => (
+    <button
+      class:list={[
+        'filter-btn font-mono text-xs tracking-widest uppercase px-4 py-2 min-h-[44px] inline-flex items-center justify-center rounded-full border transition-all duration-200',
+        genre === 'All'
+          ? 'active bg-accent text-bg border-accent'
+          : 'text-text-2 border-border hover:border-accent hover:text-accent',
+      ]}
+      data-genre={genre === 'All' ? 'all' : genre}
+    >
+      {genre}
+    </button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const genre = btn.getAttribute('data-genre');
+      document.querySelectorAll<HTMLElement>('.book-card').forEach((card) => {
+        const match = genre === 'all' || card.getAttribute('data-genre') === genre;
+        card.style.display = match ? 'flex' : 'none';
+      });
+    });
+  });
+</script>
