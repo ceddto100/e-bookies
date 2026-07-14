@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import FilterBar from '../components/FilterBar.astro';
+import BookCard from '../components/BookCard.astro';
+import { BOOKS } from '../data/books';
+---
+<Base>
+  <Nav />
+
+  <section class="pt-16 pb-10 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto">
+      <span class="font-mono text-xs tracking-widest uppercase text-accent mb-2 block">The Library</span>
+      <h1 class="font-display text-[clamp(40px,7vw,80px)] tracking-wide leading-[0.95] mb-4">READ THE FULL STORY</h1>
+      <p class="text-text-2 max-w-lg">
+        Every title from the Apex Trailers catalog, in full. Browse by genre, open a book's
+        detail page, and read now.
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-24 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto">
+      <FilterBar />
+
+      <div class="book-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {BOOKS.map((book) => (
+          <BookCard book={book} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
